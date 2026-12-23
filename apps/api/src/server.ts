@@ -1,7 +1,5 @@
-import Fastify from 'fastify';
+import { buildApp } from '@/app';
 
-import { prisma } from '@/db';
-
-const app = Fastify({ logger: true });
+const app = await buildApp();
 
 await app.listen({ port: 3000 });
