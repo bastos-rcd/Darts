@@ -19,3 +19,6 @@ export const useSessionStore = create<SessionState>()(
     { name: 'darts-session' },
   ),
 );
+
+export const useSessionId = () =>
+  useSessionStore((state) => state.session?.id ?? '');
