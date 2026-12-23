@@ -20,7 +20,11 @@ export async function buildApp() {
   registerErrorHandler(app);
 
   await app.register(cookie, { secret: env.COOKIE_SECRET });
-  await app.register(rateLimit, { global: false });
+  await app.register(rateLimit, {
+    global: false,
+    keyGenerator: (request) =>
+      String(request.headers['cf-connecting-ip'] ?? request.ip),
+  });
 
   await app.register(publicRoutes, { prefix: '/api' });
   await app.register(sessionRoutes, { prefix: '/api/sessions/:sessionId' });

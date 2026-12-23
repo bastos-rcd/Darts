@@ -1,5 +1,6 @@
 import { buildApp } from '@/app';
+import { env } from '@/env';
 
 const app = await buildApp();
 
-await app.listen({ port: 3000 });
+await app.listen({ port: 3000, host: env.HOST });
