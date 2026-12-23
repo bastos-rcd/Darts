@@ -1,9 +1,9 @@
 import { createBrowserRouter, Navigate } from 'react-router';
 
 import { AppLayout } from '@/app/app-layout';
-import { PlaceholderPage } from '@/app/placeholder-page';
 import { RootLayout } from '@/app/root-layout';
 import { PlayPage } from '@/features/game/play-page';
+import { HistoryPage } from '@/features/history/history-page';
 import { PlayersPage } from '@/features/players/players-page';
 import { RankingPage } from '@/features/ranking/ranking-page';
 
@@ -18,7 +18,7 @@ export const router = createBrowserRouter([
           { path: '/', element: <PlayPage /> },
           { path: '/players', element: <PlayersPage /> },
           { path: '/ranking', element: <RankingPage /> },
-          { path: '/history', element: <PlaceholderPage title="Historique" /> },
+          { path: '/history', element: <HistoryPage /> },
         ],
       },
       {
