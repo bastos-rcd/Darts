@@ -1,6 +1,7 @@
 import { ChevronRight, Settings } from 'lucide-react';
 import { Link } from 'react-router';
 
+import { Avatar } from '@/components/avatar';
 import { Notice } from '@/components/notice';
 import { Page } from '@/components/page';
 import { useSessions } from '@/features/session/api';
@@ -24,12 +25,7 @@ export function SessionPage() {
               onClick={() => select(session)}
               className="flex w-full items-center gap-3 rounded-2xl bg-surface p-3 text-left transition focus-visible:outline-2 focus-visible:outline-brand-purple active:scale-95"
             >
-              <span
-                aria-hidden
-                className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand-purple text-lg font-bold uppercase"
-              >
-                {session.name[0]}
-              </span>
+              <Avatar name={session.name} />
               <span className="min-w-0 flex-1 truncate font-bold">
                 {session.name}
               </span>
