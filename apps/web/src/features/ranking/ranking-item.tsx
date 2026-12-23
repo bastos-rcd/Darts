@@ -1,12 +1,6 @@
 import type { Ranking } from '@darts/shared';
 
-import { cn } from '@/lib/cn';
-
-const PODIUM = [
-  'bg-accent-yellow text-brand-dark',
-  'bg-brand-pastel text-brand-dark',
-  'bg-accent-pink text-brand-dark',
-];
+import { PlaceBadge } from '@/components/place-badge';
 
 interface Props {
   entry: Ranking;
@@ -25,14 +19,7 @@ export function RankingItem({ entry, rank }: Props) {
   return (
     <li className="flex flex-col gap-3 rounded-2xl bg-surface p-3">
       <div className="flex items-center gap-3">
-        <span
-          className={cn(
-            'flex size-11 shrink-0 items-center justify-center rounded-xl text-lg font-bold',
-            PODIUM[rank - 1] ?? 'bg-surface',
-          )}
-        >
-          {rank}
-        </span>
+        <PlaceBadge place={rank} />
         <span className="min-w-0 flex-1 truncate text-lg font-bold">
           {player.name}
         </span>
