@@ -7,6 +7,7 @@ import { RootLayout } from '@/app/root-layout';
 export const router = createBrowserRouter([
   {
     element: <RootLayout />,
+    hydrateFallbackElement: <p className="m-auto">Chargement...</p>,
     children: [
       {
         element: <AppLayout />,
@@ -15,6 +16,22 @@ export const router = createBrowserRouter([
           { path: '/players', element: <PlaceholderPage title="Joueurs" /> },
           { path: '/ranking', element: <PlaceholderPage title="Classement" /> },
           { path: '/history', element: <PlaceholderPage title="Historique" /> },
+        ],
+      },
+      {
+        path: '/admin',
+        lazy: async () => ({
+          Component: (await import('@/features/admin/admin-layout'))
+            .AdminLayout,
+        }),
+        children: [
+          {
+            index: true,
+            lazy: async () => ({
+              Component: (await import('@/features/admin/sessions-page'))
+                .SessionsPage,
+            }),
+          },
         ],
       },
       { path: '*', element: <Navigate to="/" replace /> },
