@@ -3,8 +3,8 @@ import { createBrowserRouter, Navigate } from 'react-router';
 import { AppLayout } from '@/app/app-layout';
 import { PlaceholderPage } from '@/app/placeholder-page';
 import { RootLayout } from '@/app/root-layout';
+import { PlayPage } from '@/features/game/play-page';
 import { PlayersPage } from '@/features/players/players-page';
-import { SessionSwitch } from '@/features/session/session-switch';
 
 export const router = createBrowserRouter([
   {
@@ -14,12 +14,7 @@ export const router = createBrowserRouter([
       {
         element: <AppLayout />,
         children: [
-          {
-            path: '/',
-            element: (
-              <PlaceholderPage title="Jouer" action={<SessionSwitch />} />
-            ),
-          },
+          { path: '/', element: <PlayPage /> },
           { path: '/players', element: <PlayersPage /> },
           { path: '/ranking', element: <PlaceholderPage title="Classement" /> },
           { path: '/history', element: <PlaceholderPage title="Historique" /> },
