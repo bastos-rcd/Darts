@@ -1,0 +1,29 @@
+@import '@fontsource/arimo/400.css';
+@import '@fontsource/arimo/700.css';
+@import 'tailwindcss';
+
+@theme {
+  --color-brand-purple: #8564ff;
+  --color-brand-dark: #110923;
+  --color-brand-pastel: #cbcaed;
+  --color-accent-yellow: #ffc774;
+  --color-accent-orange: #ff621d;
+  --color-accent-pink: #ffb8d8;
+  --color-info: #4cc3ff;
+  --color-success: #3ddc97;
+  --color-error: #ff4d5e;
+
+  --font-sans: 'Arimo', Arial, sans-serif;
+}
+
+body {
+  @apply bg-brand-dark font-sans text-white;
+}
+
+* {
+  scrollbar-width: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+}

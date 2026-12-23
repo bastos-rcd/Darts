@@ -1,0 +1,19 @@
+services:
+  darts-db:
+    image: postgres:17
+    container_name: darts-db
+    environment:
+      POSTGRES_USER: darts
+      POSTGRES_PASSWORD: darts
+      POSTGRES_DB: darts
+    ports:
+      - '5432:5432'
+    volumes:
+      - darts-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U darts -d darts']
+      interval: 2s
+      retries: 15
+
+volumes:
+  darts-data:
