@@ -12,6 +12,13 @@ export const MESSAGE_EVENTS = [
   'attack',
   'die',
 ] as const;
+export const MESSAGE_EVENTS_BY_TYPE = {
+  X01: ['low', 'high', 'turn', 'bust', 'finish'],
+  KILLER: ['hit', 'attack', 'die'],
+} as const satisfies Record<
+  (typeof MESSAGE_TYPES)[number],
+  readonly (typeof MESSAGE_EVENTS)[number][]
+>;
 
 const nameSchema = z.string().trim().min(2).max(100);
 
@@ -60,6 +67,9 @@ export type Rank = z.infer<typeof rankSchema>;
 export type GameType = (typeof GAME_TYPES)[number];
 export type CreateGame = z.infer<typeof createGameSchema>;
 export type MessageInput = z.infer<typeof messageInputSchema>;
+export type MessageType = (typeof MESSAGE_TYPES)[number];
+export type MessageEvent = (typeof MESSAGE_EVENTS)[number];
+export type Message = MessageInput & { id: number };
 
 export interface Ranking {
   player: Player;

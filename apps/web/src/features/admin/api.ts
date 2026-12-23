@@ -8,7 +8,7 @@ import { queryClient } from '@/lib/query-client';
 const meKey = ['admin', 'me'];
 const sessionsKey = ['admin', 'sessions'];
 
-async function adminApi<T = void>(...args: Parameters<typeof api>) {
+export async function adminApi<T = void>(...args: Parameters<typeof api>) {
   try {
     return await api<T>(...args);
   } catch (error) {

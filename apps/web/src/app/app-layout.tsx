@@ -1,9 +1,9 @@
 import { History, Target, Trophy, Users } from 'lucide-react';
-import { NavLink, Outlet } from 'react-router';
+import { Outlet } from 'react-router';
 
+import { BottomNav } from '@/components/bottom-nav';
 import { SessionPage } from '@/features/session/session-page';
 import { useCurrentSession } from '@/features/session/use-current-session';
-import { cn } from '@/lib/cn';
 
 const links = [
   { to: '/', label: 'Jouer', icon: Target },
@@ -20,25 +20,7 @@ export function AppLayout() {
   return (
     <>
       <Outlet />
-      <nav className="m-3 grid grid-cols-4 gap-1 rounded-3xl bg-surface p-1.5">
-        {links.map(({ to, label, icon: Icon }) => (
-          <NavLink
-            key={to}
-            to={to}
-            className={({ isActive }) =>
-              cn(
-                'flex min-h-14 flex-col items-center justify-center gap-1 rounded-2xl text-xs transition active:scale-95',
-                isActive
-                  ? 'bg-accent-yellow font-bold text-brand-dark'
-                  : 'text-brand-pastel',
-              )
-            }
-          >
-            <Icon aria-hidden className="size-6" />
-            {label}
-          </NavLink>
-        ))}
-      </nav>
+      <BottomNav links={links} />
     </>
   );
 }

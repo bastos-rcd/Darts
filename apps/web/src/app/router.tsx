@@ -39,6 +39,13 @@ export const router = createBrowserRouter([
                 .SessionsPage,
             }),
           },
+          {
+            path: 'messages',
+            lazy: async () => ({
+              Component: (await import('@/features/admin/messages-page'))
+                .MessagesPage,
+            }),
+          },
         ],
       },
       { path: '*', element: <Navigate to="/" replace /> },
