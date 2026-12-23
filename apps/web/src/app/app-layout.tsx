@@ -1,6 +1,8 @@
 import { History, Target, Trophy, Users } from 'lucide-react';
 import { NavLink, Outlet } from 'react-router';
 
+import { SessionPage } from '@/features/session/session-page';
+import { useCurrentSession } from '@/features/session/use-current-session';
 import { cn } from '@/lib/cn';
 
 const links = [
@@ -11,6 +13,10 @@ const links = [
 ];
 
 export function AppLayout() {
+  const session = useCurrentSession();
+
+  if (!session) return <SessionPage />;
+
   return (
     <>
       <Outlet />
