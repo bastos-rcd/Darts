@@ -13,7 +13,19 @@
   --color-success: #3ddc97;
   --color-error: #ff4d5e;
 
+  --color-surface: #ffffff12;
+  --color-surface-raised: #221a36;
+
   --font-sans: 'Arimo', Arial, sans-serif;
+
+  --animate-fade-up: fade-up 0.2s ease-out;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem);
+    }
+  }
 }
 
 body {
@@ -26,4 +38,13 @@ body {
 
 *::-webkit-scrollbar {
   display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

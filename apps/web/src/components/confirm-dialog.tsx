@@ -1,6 +1,7 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 
 import { Button } from '@/components/button';
+import { Modal } from '@/components/modal';
 
 interface Props {
   open: boolean;
@@ -19,22 +20,10 @@ export function ConfirmDialog({
   onConfirm,
   onCancel,
 }: Props) {
-  const ref = useRef<HTMLDialogElement>(null);
-
-  useEffect(() => {
-    if (open) ref.current?.showModal();
-    else ref.current?.close();
-  }, [open]);
-
   return (
-    <dialog
-      ref={ref}
-      onClose={onCancel}
-      className="m-auto w-[min(90vw,22rem)] border border-brand-purple bg-brand-dark p-4 text-white backdrop:bg-black/70"
-    >
-      <h2 className="text-xl font-bold">{title}</h2>
-      {children && <div className="mt-2">{children}</div>}
-      <div className="mt-4 grid grid-cols-2 gap-2">
+    <Modal open={open} title={title} onClose={onCancel}>
+      {children && <p className="text-brand-pastel">{children}</p>}
+      <div className="grid grid-cols-2 gap-3">
         <Button variant="ghost" onClick={onCancel}>
           Annuler
         </Button>
@@ -42,6 +31,6 @@ export function ConfirmDialog({
           {confirmLabel}
         </Button>
       </div>
-    </dialog>
+    </Modal>
   );
 }

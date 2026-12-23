@@ -6,13 +6,13 @@ export function TextField({ label, ...props }: Props) {
   const id = useId();
 
   return (
-    <div className="flex flex-col gap-1">
-      <label htmlFor={id} className="font-bold">
+    <div className="flex flex-col gap-2">
+      <label htmlFor={id} className="text-sm font-bold text-brand-pastel">
         {label}
       </label>
       <input
         id={id}
-        className="min-h-12 border border-brand-pastel/40 bg-transparent px-3 text-base outline-none focus:border-brand-purple"
+        className="min-h-12 w-full rounded-xl border-2 border-transparent bg-surface px-4 text-base outline-none focus:border-brand-purple"
         {...props}
       />
     </div>

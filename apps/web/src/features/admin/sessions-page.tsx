@@ -31,9 +31,13 @@ export function SessionsPage() {
             onChange={(e) => setName(e.target.value)}
           />
         </div>
-        <Button type="submit" disabled={create.isPending}>
+        <Button
+          type="submit"
+          aria-label="Créer la session"
+          className="size-12 px-0"
+          disabled={create.isPending}
+        >
           <Plus aria-hidden />
-          Créer
         </Button>
       </form>
 
@@ -41,7 +45,7 @@ export function SessionsPage() {
       {sessions.error && <Notice tone="error">{sessions.error.message}</Notice>}
       {sessions.data?.length === 0 && <Notice>Aucune session.</Notice>}
 
-      <ul className="flex flex-col gap-2">
+      <ul className="flex flex-col gap-3">
         {sessions.data?.map((session) => (
           <SessionItem key={session.id} session={session} />
         ))}

@@ -6,7 +6,7 @@ const variants = {
   primary: 'bg-accent-yellow text-brand-dark',
   secondary: 'bg-brand-pastel text-brand-dark',
   danger: 'bg-error text-brand-dark',
-  ghost: 'border border-brand-pastel/40 text-white',
+  ghost: 'bg-surface text-white',
 };
 
 type Props = ComponentProps<'button'> & { variant?: keyof typeof variants };
@@ -21,7 +21,7 @@ export function Button({
     <button
       type={type}
       className={cn(
-        'flex min-h-12 items-center justify-center gap-2 px-4 font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-purple disabled:opacity-40',
+        'flex min-h-12 items-center justify-center gap-2 rounded-xl px-4 font-bold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-purple active:scale-95 disabled:opacity-40',
         variants[variant],
         className,
       )}

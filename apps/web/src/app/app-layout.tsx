@@ -14,15 +14,17 @@ export function AppLayout() {
   return (
     <>
       <Outlet />
-      <nav className="grid grid-cols-4 border-t border-brand-pastel/20">
+      <nav className="m-3 grid grid-cols-4 gap-1 rounded-3xl bg-surface p-1.5">
         {links.map(({ to, label, icon: Icon }) => (
           <NavLink
             key={to}
             to={to}
             className={({ isActive }) =>
               cn(
-                'flex min-h-16 flex-col items-center justify-center gap-1 text-xs',
-                isActive ? 'text-accent-yellow' : 'text-brand-pastel',
+                'flex min-h-14 flex-col items-center justify-center gap-1 rounded-2xl text-xs transition active:scale-95',
+                isActive
+                  ? 'bg-accent-yellow font-bold text-brand-dark'
+                  : 'text-brand-pastel',
               )
             }
           >
