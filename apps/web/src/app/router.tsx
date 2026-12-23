@@ -5,6 +5,7 @@ import { PlaceholderPage } from '@/app/placeholder-page';
 import { RootLayout } from '@/app/root-layout';
 import { PlayPage } from '@/features/game/play-page';
 import { PlayersPage } from '@/features/players/players-page';
+import { RankingPage } from '@/features/ranking/ranking-page';
 
 export const router = createBrowserRouter([
   {
@@ -16,7 +17,7 @@ export const router = createBrowserRouter([
         children: [
           { path: '/', element: <PlayPage /> },
           { path: '/players', element: <PlayersPage /> },
-          { path: '/ranking', element: <PlaceholderPage title="Classement" /> },
+          { path: '/ranking', element: <RankingPage /> },
           { path: '/history', element: <PlaceholderPage title="Historique" /> },
         ],
       },
