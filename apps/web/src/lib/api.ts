@@ -20,6 +20,8 @@ export async function api<T = void>(
     method,
     headers: body ? { 'Content-Type': 'application/json' } : undefined,
     body: body ? JSON.stringify(body) : undefined,
+  }).catch(() => {
+    throw new ApiError(503, 'Le serveur est injoignable');
   });
 
   if (!response.ok) {
