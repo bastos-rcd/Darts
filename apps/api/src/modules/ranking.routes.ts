@@ -44,7 +44,10 @@ export const rankingRoutes: FastifyPluginAsyncZod = async (app) => {
       }
 
       return [...ranking.values()].sort(
-        (a, b) => ratio(b) - ratio(a) || a.played - b.played,
+        (a, b) =>
+          Number(a.played === 0) - Number(b.played === 0) ||
+          ratio(b) - ratio(a) ||
+          a.played - b.played,
       );
     },
   );
