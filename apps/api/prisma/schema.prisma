@@ -7,8 +7,72 @@ datasource db {
   provider = "postgresql"
 }
 
+enum GameType {
+  X201   @map("201")
+  X301   @map("301")
+  X501   @map("501")
+  KILLER @map("killer")
+
+  @@map("game_type")
+}
+
+enum MessageType {
+  X01
+  KILLER
+
+  @@map("message_type")
+}
+
+enum MessageEventType {
+  low
+  high
+  turn
+  bust
+  finish
+  hit
+  attack
+  die
+
+  @@map("message_event")
+}
+
+model Session {
+  id      String   @id @default(uuid()) @db.Uuid
+  name    String   @unique @db.VarChar(100)
+  active  Boolean  @default(true)
+  players Player[]
+  games   Game[]
+
+  @@map("session")
+}
+
 model Player {
+  id        String  @id @default(uuid()) @db.Uuid
+  name      String  @db.VarChar(100)
+  sessionId String  @map("session_id") @db.Uuid
+  session   Session @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@unique([sessionId, name])
+  @@map("player")
+}
+
+model Game {
   id        String   @id @default(uuid()) @db.Uuid
-  pseudo    String   @unique
-  createdAt DateTime @default(now())
+  type      GameType @default(X301)
+  date      DateTime @default(now()) @db.Timestamptz(3)
+  rank      Json     @default("[]")
+  sessionId String   @map("session_id") @db.Uuid
+  session   Session  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@index([sessionId, date])
+  @@map("game")
+}
+
+model Message {
+  id    Int              @id @default(autoincrement())
+  type  MessageType      @default(X01)
+  event MessageEventType @default(turn)
+  text  String
+
+  @@map("message")
 }
