@@ -1,9 +1,12 @@
+import type { Throw } from '@darts/game-engine';
+
 import { GameScreen } from '@/features/game/game-screen';
 import { KillerPad } from '@/features/game/killer-pad';
 import { KillerScoreboard } from '@/features/game/killer-scoreboard';
 import { NumberPicker } from '@/features/game/number-picker';
 import { killerState } from '@/features/game/rules';
 import { useGameStore, type CurrentGame } from '@/features/game/store';
+import { useAnnouncer } from '@/features/messages/use-announcer';
 
 export function KillerGame({ game }: { game: CurrentGame }) {
   const chooseNumber = useGameStore((state) => state.chooseNumber);
@@ -13,6 +16,12 @@ export function KillerGame({ game }: { game: CurrentGame }) {
 
   const chooser = game.players[game.numbers.length];
   const state = killerState(game);
+  const announce = useAnnouncer('KILLER', game.players);
+
+  const handleThrow = (dart: Throw) => {
+    addThrow(dart);
+    announce(killerState({ ...game, throws: [...game.throws, dart] }).event);
+  };
 
   return (
     <GameScreen
@@ -34,7 +43,7 @@ export function KillerGame({ game }: { game: CurrentGame }) {
             state={state}
             disabled={saving}
             canUndo={game.throws.length > 0 && !saving}
-            onThrow={addThrow}
+            onThrow={handleThrow}
             onUndo={undo}
           />
         )
