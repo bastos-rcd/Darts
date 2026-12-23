@@ -13,6 +13,7 @@ export interface CurrentGame {
   sessionId: string;
   type: GameType;
   players: GamePlayer[];
+  numbers: number[];
   throws: Throw[];
 }
 
@@ -21,6 +22,8 @@ interface GameState {
   game: CurrentGame | null;
   setType: (type: GameType) => void;
   start: (sessionId: string, players: GamePlayer[]) => void;
+  chooseNumber: (number: number) => void;
+  removeNumber: () => void;
   addThrow: (dart: Throw) => void;
   undo: () => void;
   end: () => void;
@@ -34,7 +37,22 @@ export const useGameStore = create<GameState>()(
       setType: (type) => set({ type }),
       start: (sessionId, players) =>
         set(({ type }) => ({
-          game: { id: uuid(), sessionId, type, players, throws: [] },
+          game: {
+            id: uuid(),
+            sessionId,
+            type,
+            players,
+            numbers: [],
+            throws: [],
+          },
+        })),
+      chooseNumber: (number) =>
+        set(({ game }) => ({
+          game: game && { ...game, numbers: [...game.numbers, number] },
+        })),
+      removeNumber: () =>
+        set(({ game }) => ({
+          game: game && { ...game, numbers: game.numbers.slice(0, -1) },
         })),
       addThrow: (dart) =>
         set(({ game }) => ({

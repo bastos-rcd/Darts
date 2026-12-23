@@ -1,7 +1,6 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
-import { playX01, x01Rank } from '@darts/game-engine';
-
+import { gameRank } from '@/features/game/rules';
 import type { CurrentGame } from '@/features/game/store';
 import { api } from '@/lib/api';
 
@@ -9,18 +8,11 @@ export function useSaveGame() {
   const client = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ id, sessionId, type, players, throws }: CurrentGame) => {
-      const state = playX01(
-        Number(type),
-        players.map((player) => player.id),
-        throws,
-      );
-
-      return api(`/sessions/${sessionId}/games`, {
+    mutationFn: (game: CurrentGame) =>
+      api(`/sessions/${game.sessionId}/games`, {
         method: 'POST',
-        body: { id, type, rank: x01Rank(state) },
-      });
-    },
+        body: { id: game.id, type: game.type, rank: gameRank(game) },
+      }),
     onSuccess: (_data, { sessionId }) =>
       client.invalidateQueries({ queryKey: ['sessions', sessionId] }),
   });

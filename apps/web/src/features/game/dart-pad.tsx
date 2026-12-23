@@ -1,24 +1,12 @@
 import { TriangleAlert, Undo2 } from 'lucide-react';
-import { useState, type ComponentProps } from 'react';
+import { useState } from 'react';
 
 import { isValidThrow, type Multiplier, type Throw } from '@darts/game-engine';
 
+import { PadKey } from '@/features/game/pad-key';
 import { cn } from '@/lib/cn';
 
 const NUMBERS = [...Array.from({ length: 20 }, (_, i) => i + 1), 25, 0];
-
-function Key({ className, ...props }: ComponentProps<'button'>) {
-  return (
-    <button
-      type="button"
-      className={cn(
-        'flex min-h-11 touch-manipulation items-center justify-center rounded-xl bg-surface text-lg font-bold transition select-none focus-visible:outline-2 focus-visible:outline-brand-purple active:scale-90 disabled:opacity-30',
-        className,
-      )}
-      {...props}
-    />
-  );
-}
 
 interface Props {
   disabled: boolean;
@@ -42,7 +30,7 @@ export function DartPad({ disabled, canUndo, onThrow, onUndo }: Props) {
   return (
     <div className="grid grid-cols-7 gap-1.5">
       {NUMBERS.map((value) => (
-        <Key
+        <PadKey
           key={value}
           disabled={disabled || !isValidThrow(value, multiplier)}
           onClick={() => {
@@ -51,10 +39,10 @@ export function DartPad({ disabled, canUndo, onThrow, onUndo }: Props) {
           }}
         >
           {value}
-        </Key>
+        </PadKey>
       ))}
 
-      <Key
+      <PadKey
         aria-pressed={multiplier === 2}
         disabled={disabled}
         onClick={() => toggle(2)}
@@ -64,8 +52,8 @@ export function DartPad({ disabled, canUndo, onThrow, onUndo }: Props) {
         )}
       >
         Double
-      </Key>
-      <Key
+      </PadKey>
+      <PadKey
         aria-pressed={multiplier === 3}
         disabled={disabled}
         onClick={() => toggle(3)}
@@ -75,8 +63,8 @@ export function DartPad({ disabled, canUndo, onThrow, onUndo }: Props) {
         )}
       >
         Triple
-      </Key>
-      <Key
+      </PadKey>
+      <PadKey
         aria-label="Pénalité"
         aria-pressed={penalty}
         disabled={disabled}
@@ -84,8 +72,8 @@ export function DartPad({ disabled, canUndo, onThrow, onUndo }: Props) {
         className={cn(penalty && 'bg-accent-pink text-brand-dark')}
       >
         <TriangleAlert aria-hidden className="size-5" />
-      </Key>
-      <Key
+      </PadKey>
+      <PadKey
         aria-label="Annuler la dernière fléchette"
         disabled={!canUndo}
         onClick={() => {
@@ -94,7 +82,7 @@ export function DartPad({ disabled, canUndo, onThrow, onUndo }: Props) {
         }}
       >
         <Undo2 aria-hidden className="size-5" />
-      </Key>
+      </PadKey>
     </div>
   );
 }

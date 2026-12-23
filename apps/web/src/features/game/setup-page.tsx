@@ -31,22 +31,28 @@ export function SetupPage() {
       ids.includes(id) ? ids.filter((other) => other !== id) : [...ids, id],
     );
 
-  const handleStart = () =>
+  const handleStart = () => {
+    const order = type === 'killer' ? selected : shuffle(selected);
     start(
       sessionId,
-      shuffle(selected).map(({ id, name }) => ({ id, name })),
+      order.map(({ id, name }) => ({ id, name })),
     );
+  };
+
+  const tooMany = type === 'killer' && selected.length > 20;
 
   return (
     <Page
       title="Jouer"
       action={<SessionSwitch />}
       footer={
-        <Button disabled={selected.length < 2} onClick={handleStart}>
+        <Button disabled={selected.length < 2 || tooMany} onClick={handleStart}>
           <Play aria-hidden className="size-5" />
           {selected.length < 2
             ? 'Choisissez au moins 2 joueurs'
-            : `Lancer à ${selected.length} joueurs`}
+            : tooMany
+              ? '20 joueurs maximum'
+              : `Lancer à ${selected.length} joueurs`}
         </Button>
       }
     >
@@ -61,11 +67,9 @@ export function SetupPage() {
             type="button"
             role="radio"
             aria-checked={type === value}
-            // Le Killer arrive à une prochaine étape
-            disabled={value === 'killer'}
             onClick={() => setType(value)}
             className={cn(
-              'min-h-12 rounded-xl font-bold capitalize transition focus-visible:outline-2 focus-visible:outline-brand-purple active:scale-95 disabled:opacity-40',
+              'min-h-12 rounded-xl font-bold capitalize transition focus-visible:outline-2 focus-visible:outline-brand-purple active:scale-95',
               type === value && 'bg-brand-purple',
             )}
           >

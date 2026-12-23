@@ -1,8 +1,8 @@
-import { useEffect, useRef } from 'react';
-
 import { x01Rank, type X01State } from '@darts/game-engine';
 
 import type { GamePlayer } from '@/features/game/store';
+import { TurnSlots } from '@/features/game/turn-slots';
+import { useScrollToCurrent } from '@/features/game/use-scroll-to-current';
 import { cn } from '@/lib/cn';
 
 interface Props {
@@ -11,12 +11,8 @@ interface Props {
 }
 
 export function Scoreboard({ players, state }: Props) {
-  const current = useRef<HTMLLIElement>(null);
+  const current = useScrollToCurrent(state.currentId);
   const points = x01Rank(state);
-
-  useEffect(() => {
-    current.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-  }, [state.currentId]);
 
   return (
     <ol className="flex flex-col gap-2">
@@ -43,24 +39,7 @@ export function Scoreboard({ players, state }: Props) {
                 </p>
               )}
             </div>
-            <div className="flex gap-1">
-              {[0, 1, 2].map((slot) => {
-                const label = player.turn[slot];
-
-                return (
-                  <span
-                    key={slot}
-                    className={cn(
-                      'flex h-8 w-10 items-center justify-center rounded-lg bg-black/20 text-sm font-bold',
-                      label === 'BUST' &&
-                        'bg-accent-orange text-xs text-brand-dark',
-                    )}
-                  >
-                    {label}
-                  </span>
-                );
-              })}
-            </div>
+            <TurnSlots turn={player.turn} />
             <span
               key={player.remaining}
               className="w-14 animate-fade-up text-right text-2xl font-bold"
